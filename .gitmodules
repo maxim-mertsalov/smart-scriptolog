@@ -1,0 +1,12 @@
+[submodule "landing"]
+	path = landing
+	url = ./landing
+	branch = main
+[submodule "admin"]
+	path = admin
+	url = ./admin
+	branch = main
+[submodule "course"]
+	path = course
+	url = ./course
+	branch = main
