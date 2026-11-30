@@ -8,13 +8,25 @@ Container repository uniting the three public **Smart Scriptolog** repositories 
 | `admin/` | Dedicated Sanity Studio admin panel tailored to Roman Slepintsev | `main` (prod), `dev` (staging), `feat/*` |
 | `course/` | Courses platform (reserved for Phase 5) | `main`, `dev` |
 
-## Connecting GitHub Remotes
-After creating the 4 empty public repositories on GitHub, run:
+## Connecting GitHub Remotes (Manual)
+After creating the 4 empty public repositories on GitHub (`smart-scriptolog`, `smart-scriptolog-landing`, `smart-scriptolog-admin`, `smart-scriptolog-course`), bind each submodule and the umbrella repo directly via standard Git commands:
+
 ```bash
-chmod +x scripts/connect-remotes.sh
-./scripts/connect-remotes.sh <github-username>
+# 1. Push each submodule to its own GitHub repository
+cd landing && git remote add origin https://github.com/<user>/smart-scriptolog-landing.git && git push -u origin main dev --tags
+cd ../admin && git remote add origin https://github.com/<user>/smart-scriptolog-admin.git && git push -u origin main dev --tags
+cd ../course && git remote add origin https://github.com/<user>/smart-scriptolog-course.git && git push -u origin main dev --tags
+
+# 2. Point .gitmodules to the GitHub URLs and push the umbrella repository
+cd ..
+git config -f .gitmodules submodule.landing.url https://github.com/<user>/smart-scriptolog-landing.git
+git config -f .gitmodules submodule.admin.url https://github.com/<user>/smart-scriptolog-admin.git
+git config -f .gitmodules submodule.course.url https://github.com/<user>/smart-scriptolog-course.git
+git submodule sync --recursive
+git add .gitmodules && git commit -m "chore: bind GitHub submodule URLs"
+git remote add origin https://github.com/<user>/smart-scriptolog.git
+git push -u origin main dev --tags
 ```
-This configures `origin` in all 4 repos and updates `.gitmodules` to HTTPS GitHub URLs.
 
 ## Cloning with Submodules
 ```bash
