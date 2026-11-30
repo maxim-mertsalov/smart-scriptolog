@@ -1,12 +1,12 @@
 [submodule "landing"]
 	path = landing
-	url = ./landing
+	url = https://github.com/maxim-mertsalov/smart-scriptolog-landing.git
 	branch = main
 [submodule "admin"]
 	path = admin
-	url = ./admin
+	url = https://github.com/maxim-mertsalov/smart-scriptolog-admin.git
 	branch = main
 [submodule "course"]
 	path = course
-	url = ./course
+	url = https://github.com/maxim-mertsalov/smart-scriptolog-course.git
 	branch = main
