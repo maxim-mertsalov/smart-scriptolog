@@ -37,3 +37,7 @@ git clone --recurse-submodules https://github.com/<github-username>/smart-script
 - Develop features on `feat/*` branches from `dev`.
 - Merge into `dev` → Vercel builds a **non-indexed, access-controlled preview deployment** for review.
 - Merge approved changes `dev` → `main`, tag (`v1.0.0`, `v1.1.0`), and update the submodule pointer in this umbrella repo.
+
+## License
+**All Rights Reserved (Proprietary / View-Only).**  
+This repository is publicly viewable for inspection and portfolio purposes only. Copying, modifying, deploying, redistributing, or using the code, design, or assets for AI/ML training without prior written permission is strictly prohibited. See [LICENSE](./LICENSE) for full terms.
